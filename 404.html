@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16072b">
+  <title>404 — Not Found</title>
+  <style>
+    :root {
+      --ink: #171717;
+      --muted: #666;
+      --accent: #006d60;
+      --nav: #16072b;
+      --line: #dedede;
+      --surface: #f3f3f3;
+    }
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: #fff;
+      color: var(--ink);
+      font: 15px/1.5 "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    }
+    a { color: inherit; }
+    .topbar {
+      min-height: 82px;
+      display: flex;
+      align-items: stretch;
+      gap: 24px;
+      padding: 0 34px;
+      background: var(--nav);
+      color: #fff;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 250px;
+      padding: 12px 0;
+      text-decoration: none;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      display: grid;
+      place-items: center;
+      background: transparent   ;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -1px;
+    }
+    .brand-copy { min-width: 0; }
+    .brand-name {
+      display: block;
+      font-size: 19px;
+      line-height: 1.15;
+      font-weight: 500;
+      letter-spacing: .1px;
+    }
+    .brand-tagline {
+      display: block;
+      margin-top: 4px;
+      color: #c9c3d0;
+      font-size: 11px;
+      letter-spacing: .25px;
+    }
+    .nav {
+      display: flex;
+      align-items: stretch;
+      margin-left: auto;
+    }
+    .nav a {
+      display: flex;
+      align-items: center;
+      padding: 0 17px;
+      color: #eeeaf2;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: .55px;
+      border-left: 1px solid #ffffff17;
+      transition: background .15s ease, color .15s ease;
+    }
+    .nav a:hover, .nav a:focus-visible {
+      background: #ffffff12;
+      color: #fff;
+      outline: none;
+      box-shadow: inset 0 -4px var(--accent);
+    }
+    main {
+      width: min(1120px, calc(100% - 64px));
+      margin: 0 auto;
+      min-height: calc(100vh - 82px);
+      display: flex;
+      align-items: center;
+      padding: 70px 0 100px;
+    }
+    .error-layout {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+      align-items: center;
+      gap: clamp(35px, 8vw, 110px);
+    }
+    .error-code {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: clamp(92px, 15vw, 176px);
+      font-weight: 300;
+      line-height: .82;
+      letter-spacing: -10px;
+    }
+    h1 {
+      margin: 30px 0 12px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.12;
+      font-weight: 300;
+      letter-spacing: -.8px;
+    }
+    .intro {
+      max-width: 510px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 30px;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 19px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 2px solid var(--accent);
+      transition: background .15s ease, color .15s ease;
+    }
+    .button:hover { background: #005348; border-color: #005348; }
+    .button.secondary {
+      background: #fff;
+      color: var(--ink);
+      border-color: #c9c9c9;
+    }
+    .button.secondary:hover { background: var(--surface); border-color: var(--accent); }
+    .visual {
+      position: relative;
+      min-height: 310px;
+      display: grid;
+      place-items: center;
+      background: #f4f4f4;
+      border: 1px solid #e6e6e6;
+      overflow: hidden;
+    }
+    .visual::before, .visual::after {
+      content: "";
+      position: absolute;
+      background: var(--accent);
+      opacity: .09;
+    }
+    .visual::before { width: 190px; height: 190px; right: -42px; top: -55px; }
+    .visual::after { width: 110px; height: 110px; left: -28px; bottom: -34px; }
+    .visual-inner {
+      position: relative;
+      z-index: 1;
+      width: min(76%, 330px);
+      padding: 25px;
+      background: #fff;
+      border-left: 6px solid var(--accent);
+      box-shadow: 0 12px 35px #0000000c;
+    }
+    .visual-label {
+      display: block;
+      margin-bottom: 17px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .visual-line {
+      height: 8px;
+      margin: 10px 0;
+      background: #e7e7e7;
+    }
+    .visual-line.short { width: 58%; }
+    .visual-line.medium { width: 78%; }
+    .visual-mark {
+      display: inline-grid;
+      width: 42px;
+      height: 42px;
+      margin-top: 13px;
+      place-items: center;
+      background: var(--accent);
+      color: #fff;
+      font-size: 23px;
+      font-weight: 300;
+    }
+    footer {
+      width: min(1120px, calc(100% - 64px));
+      margin: -58px auto 0;
+      padding: 17px 0;
+      color: #888;
+      border-top: 1px solid #e8e8e8;
+      font-size: 11px;
+    }
+    @media (max-width: 760px) {
+      .topbar { padding: 0 18px; flex-wrap: wrap; gap: 0; }
+      .brand { min-width: 0; flex: 1; }
+      .nav { width: 100%; margin: 0 -18px; overflow-x: auto; }
+      .nav a { min-height: 43px; padding: 0 15px; border-top: 1px solid #ffffff17; }
+      main { width: calc(100% - 36px); min-height: auto; padding: 65px 0 90px; }
+      .error-layout { grid-template-columns: 1fr; gap: 42px; }
+      .visual { min-height: 220px; }
+      footer { width: calc(100% - 36px); margin-top: -50px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <!-- Personnalise le logo, le nom et le slogan ici. -->
+    <a class="brand" href="/" aria-label="Nom du site — Accueil">
+      <span class="brand-logo" aria-hidden="true"><img src="https://openthedoors.net/workspace.svg"></span>
+      <span class="brand-copy">
+        <span class="brand-name">OpenTheDoors</span>
+        <span class="brand-tagline">Instant web tools</span>
+      </span>
+    </a>
+
+    <!-- Remplace les liens par ceux de ton site. -->
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="/">Home</a>
+      <a href="https://openthedoors.org/" >Discover</a>
+      <a href="https://openthedoors.net/?web=https://openthedoors.net/privacy.html" >Privacy</a>
+      <a href="https://openthedoors.net/?settings%20about">About</a>
+    </nav>
+  </header>
+
+  <main id="page-content" tabindex="-1">
+    <section class="error-layout" aria-labelledby="error-title">
+      <div>
+        <p class="error-code" aria-hidden="true">404</p>
+        <h1 id="error-title">This page cannot be found.</h1>
+        <p class="intro">
+          The address used does not lead to any content. The page may have
+          been moved, deleted, or the URL may contain an error.
+        </p>
+        <div class="actions">
+          <a class="button" href="/">Back to home</a>
+          <a class="button secondary" href="javascript:history.back()">Previous page</a>
+        </div>
+      </div>
+
+      <div class="visual" aria-hidden="true">
+        <div class="visual-inner">
+          <span class="visual-label">Navigation error</span>
+          <div class="visual-line"></div>
+          <div class="visual-line medium"></div>
+          <div class="visual-line short"></div>
+          <span class="visual-mark">?</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> OpenTheDoors.net Software</span>
+    <span></span>
+    <span></span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /*
+      Navigation dynamique :
+      - lien sans data-dynamic : navigation classique du navigateur ;
+      - lien avec data-dynamic : charge la page dans #page-content,
+        conserve la topbar et met à jour l'URL sans iframe.
+
+      Les pages chargées doivent exposer leur contenu dans une balise <main>.
+      Le contenu de cette balise sera injecté dans #page-content.
+    */
+    (() => {
+      const content = document.getElementById("page-content");
+      const dynamicLinks = document.querySelectorAll(".nav a[data-dynamic]");
+
+      async function loadPage(url, { addHistory = true } = {}) {
+        const target = new URL(url, window.location.href);
+
+        // Le chargement dynamique est réservé aux pages du même site.
+        if (target.origin !== window.location.origin) {
+          window.location.href = target.href;
+          return;
+        }
+
+        content.setAttribute("aria-busy", "true");
+
+        try {
+          const response = await fetch(target.href, {
+            headers: { "X-Requested-With": "fetch" }
+          });
+
+          if (!response.ok) {
+            throw new Error(`Chargement impossible (${response.status})`);
+          }
+
+          const html = await response.text();
+          const parsed = new DOMParser().parseFromString(html, "text/html");
+          const incomingContent = parsed.querySelector("main, [data-page-content]");
+
+          if (!incomingContent) {
+            throw new Error("Aucune zone <main> ou [data-page-content] trouvée.");
+          }
+
+          // Remplace uniquement le contenu sous la topbar.
+          content.innerHTML = incomingContent.innerHTML;
+          document.title = parsed.title || document.title;
+
+          if (addHistory) {
+            history.pushState({ dynamicPage: true }, "", target.href);
+          }
+
+          // Place le lecteur au début du nouveau contenu.
+          window.scrollTo({ top: 0, behavior: "auto" });
+          content.focus({ preventScroll: true });
+        } catch (error) {
+          console.error(error);
+          // En cas d'échec, la navigation classique reste un recours fiable.
+          window.location.href = target.href;
+        } finally {
+          content.removeAttribute("aria-busy");
+        }
+      }
+
+      dynamicLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          // Laisser fonctionner les ouvertures dans un nouvel onglet,
+          // les clics modifiés et les liens désactivés.
+          if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            link.target === "_blank" ||
+            link.hasAttribute("download")
+          ) return;
+
+          event.preventDefault();
+          loadPage(link.href);
+        });
+      });
+
+      // Le bouton précédent/suivant recharge le contenu correspondant.
+      window.addEventListener("popstate", () => {
+        loadPage(window.location.href, { addHistory: false });
+      });
+    })();
+  </script>
+</body>
+</html>
